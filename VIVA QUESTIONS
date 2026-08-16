@@ -1,0 +1,60 @@
+## 1. What is the difference between loc and iloc?
+
+Answer:
+Both loc and iloc are used to select data from a Pandas DataFrame, but they work differently.
+loc selects rows and columns using labels/names.
+iloc selects rows and columns using integer positions/index numbers.
+Example:
+df.loc[0, "Daily Confirmed"]
+This selects the value from row label 0 and column "Daily Confirmed".
+df.iloc[0, 2]
+This selects the value from the first row and third column.
+In short:
+loc → label-based selection
+iloc → position-based selection
+
+## 2. When would you use merge vs join vs concat?
+
+Answer:
+All three combine DataFrames, but they are used for different purposes.
+merge():
+Used when two DataFrames need to be combined based on a common column/key.
+pd.merge(df1, df2, on="Month", how="left")
+In my W1D2 project, I used merge() to combine monthly confirmed cases with the month-period reference DataFrame.
+Join():
+Used mainly to combine DataFrames based on their index.
+df1.join(df2)
+concat():
+Used to stack DataFrames either vertically or horizontally.
+pd.concat([df1, df2], axis=0)
+In short:
+merge → combine using common keys
+join → combine mainly using indexes
+concat → stack DataFrames
+
+## 3. How does groupby() work internally in Pandas?
+
+Answer:
+groupby() follows the split-apply-combine approach.
+Split – Pandas divides the data into groups based on one or more columns.
+Apply – An operation such as sum(), mean(), or count() is applied to each group.
+Combine – Pandas combines the results into a new DataFrame or Series.
+In my project, I grouped the COVID-19 data by month:
+monthly_cases = 
+(
+    df.groupby("Month")["Daily Confirmed"]
+    .sum()
+    .reset_index(name="Monthly Confirmed")
+)
+
+Here, Pandas:
+splits the data according to Month,
+calculates the sum of Daily Confirmed for each month,
+combines the results into monthly_cases.
+Example result:
+Month       Monthly Confirmed
+2020-01     1
+2020-02     2
+2020-03     1632
+2020-04     33231
+So, groupby() is useful for aggregating and analyzing data by categories or groups.
