@@ -1,5 +1,4 @@
 ## 1. What is the difference between loc and iloc?
-
 Answer:
 Both loc and iloc are used to select data from a Pandas DataFrame, but they work differently.
 loc selects rows and columns using labels/names.
@@ -14,7 +13,6 @@ loc → label-based selection
 iloc → position-based selection
 
 ## 2. When would you use merge vs join vs concat?
-
 Answer:
 All three combine DataFrames, but they are used for different purposes.
 merge():
@@ -33,7 +31,6 @@ join → combine mainly using indexes
 concat → stack DataFrames
 
 ## 3. How does groupby() work internally in Pandas?
-
 Answer:
 groupby() follows the split-apply-combine approach.
 Split – Pandas divides the data into groups based on one or more columns.
